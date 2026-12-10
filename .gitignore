@@ -1,0 +1,11 @@
+# Secrets and local state: never commit these
+*.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
+.env
+.env.*
+
+# Local noise
+node_modules/
+.DS_Store

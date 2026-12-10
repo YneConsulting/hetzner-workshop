@@ -1,0 +1,23 @@
+# Copy this file to terraform.tfvars and fill in your own values.
+# terraform.tfvars is ignored by git. Never commit it.
+
+hcloud_token = "PASTE_YOUR_TOKEN_HERE"
+
+# Your server is called workshop-<name>, so use the name the organizer gave you
+name   = "ola"
+domain = "mittdomene.no"
+
+# Your own public IP (find it with: curl -4 ifconfig.me), followed by /32
+admin_cidrs = ["203.0.113.7/32"]
+
+# Step 6: set to false when Coolify answers on https://coolify.<domain>
+coolify_ui_open = true
+
+# Optional
+# manage_dns = false   # keep DNS at your current provider, see README
+
+# Optional: create the server yourself instead of using the existing one
+# create_server  = true
+# ssh_public_key = "~/.ssh/id_ed25519.pub"   # or the key itself
+# server_types   = ["cx23", "cax11"]         # first available one is used
+# location       = "hel1"                    # or nbg1, fsn1

@@ -36,3 +36,18 @@ jobs:
       - run: tofu fmt -check
       - run: tofu init -backend=false
       - run: tofu validate
+
+  # Extra task B: let Actions trigger the deploy, but only when everything is green.
+  # Skipped until the repository variable COOLIFY_DEPLOY is set to "true".
+  deploy:
+    needs: [test, build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.COOLIFY_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Coolify deploy
+        env:
+          COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          curl --fail --silent --show-error --request POST "$COOLIFY_WEBHOOK" \
+            --header "Authorization: Bearer $COOLIFY_TOKEN"

@@ -1,0 +1,9 @@
+#cloud-config
+# Runs once, as root, on the first boot of the server.
+
+package_update: true
+package_upgrade: true
+
+runcmd:
+  # Official Coolify install script: installs Docker and starts Coolify on port 8000
+  - curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
